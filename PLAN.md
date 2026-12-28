@@ -6,7 +6,7 @@
 - [x] Confirm historical upstream Python baseline commit: `ed9a06c`
 - [x] Confirm historical upstream Python baseline version: `1.2.1`
 - [x] Confirm the historical migration workspace: `ts/`
-- [x] Inspect `../graphify` as the reference model for a root-level npm-only package
+- [x] Inspect `../engram` as the reference model for a root-level npm-only package
 - [x] Confirm the GitHub repository is still a fork of `SYSTRAN/faster-whisper`
 - [x] Verify current validation evidence for the root-level npm package:
   - [x] `npm run build`
@@ -25,7 +25,7 @@
 - [x] `.codex` is ignored
 - [x] Local migration leftovers are removed from disk
   - Current result: `ts/`, `faster_whisper/`, `benchmark/`, and `docker/` were removed locally after the root cut-over
-  - Current result: `graphify-out/` is intentionally kept as a local ignored output directory
+  - Current result: `.engram/` is intentionally kept as a local ignored output directory
   - Current result: pristine tarball install and fresh-clone `npm ci` / `npm run build` now pass in `/tmp/faster-whisper-release-check`
 - [x] Establish continuity branches before detaching the fork
   - [x] `python-origin` points to `ed9a06c`
@@ -44,7 +44,7 @@
 ## Guardrails
 
 - [x] Keep this file as the execution source of truth for the repo cut-over
-- [x] Keep the migration target as a **root-level npm-only package**, modeled after `../graphify`
+- [x] Keep the migration target as a **root-level npm-only package**, modeled after `../engram`
 - [x] Keep the repository on a permissive free-software license model
 - [x] Plan to preserve and acknowledge the original `SYSTRAN/faster-whisper` work explicitly
 - [x] Treat phases 1 to 5 as already implemented at smoke-test level, not yet fully industrialized
@@ -59,8 +59,8 @@
 ## Remaining Order
 
 1. [x] Remove local leftovers that still make the repo look hybrid
-   - [x] ignore `graphify-out/`
-   - [x] keep the physical `graphify-out/` directory ignored as local output
+   - [x] ignore `.engram/`
+   - [x] keep the physical `.engram/` directory ignored as local output
    - [x] remove the physical `ts/` directory now that root files are in place
    - [x] remove the leftover legacy directories and binary remnants under `faster_whisper/`, `benchmark/`, and `docker/`
 2. [x] Finish the release-surface decisions for the npm-only repo
@@ -104,7 +104,7 @@
 Plan:
 - [x] Confirm the repository baseline and current `HEAD`
 - [x] Confirm whether the migration work is already committed
-- [x] Confirm the `../graphify` reference model for package structure
+- [x] Confirm the `../engram` reference model for package structure
 - [ ] Create a dedicated migration branch for the cut-over if needed
 - [x] Create the continuity branches needed for release and detach
 - [x] Commit the current `ts/` migration tree as a safety checkpoint before the root move
@@ -224,10 +224,10 @@ Carry-over hardening:
 
 ## Lot 6 - Root-Level npm Package Finalization
 
-Goal: replace the Python-first repository layout with a **root-level npm-only package**, following the `../graphify` model (`package.json` at repo root, root `src/`, root `tests/`, root `dist/`, root-level build/test scripts, MIT license, clean package exports).
+Goal: replace the Python-first repository layout with a **root-level npm-only package**, following the `../engram` model (`package.json` at repo root, root `src/`, root `tests/`, root `dist/`, root-level build/test scripts, MIT license, clean package exports).
 
 Plan:
-- [x] Create the root package manifest modeled after `../graphify`
+- [x] Create the root package manifest modeled after `../engram`
   - [x] move from `ts/package.json` to a real root `package.json`
   - [x] set the final package name
   - [x] set `type`, `main`, `module`, `types`, and `exports`
@@ -264,7 +264,7 @@ Plan:
     - [x] remove it from the npm-only repository
 - [ ] Make the root repository clean and releasable
   - [x] remove the physical `ts/` directory from disk
-  - [x] keep `graphify-out/` ignored as local output
+  - [x] keep `.engram/` ignored as local output
   - [x] ensure `git status --short` is clean after the move and commits
   - [x] ensure the root repo can be cloned and built with npm only
     - Current result: `npm ci` and `npm run build` passed in `/tmp/faster-whisper-release-check`

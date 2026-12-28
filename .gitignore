@@ -13,7 +13,7 @@ dist/
 # Unit Test
 .pytest_cache/
 test-models/
-graphify-out/
+.engram/
 
 # Ignore IDE, Editor Files
 .idea/
